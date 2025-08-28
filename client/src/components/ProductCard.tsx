@@ -17,32 +17,32 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Card className="hover-lift h-full">
-      <CardContent className="p-8 h-full flex flex-col">
-        <div className={`w-16 h-16 ${product.gradient} rounded-xl flex items-center justify-center mb-6`}>
-          <i className={`${product.icon} text-2xl text-white`}></i>
-        </div>
-        <h3 className="text-2xl font-bold mb-4">{product.name}</h3>
-        <p className="text-muted-foreground mb-6 leading-relaxed flex-grow">
-          {product.description}
-        </p>
-        <ul className="space-y-2 mb-8">
-          {product.features.map((feature, index) => (
-            <li key={index} className="flex items-center text-sm">
-              <Check className="text-accent mr-3 h-4 w-4" />
-              {feature}
-            </li>
-          ))}
-        </ul>
-        <Link href={`/products/${product.id}`}>
-          <Button 
-            className={`w-full ${product.buttonColor}`}
-            data-testid={`button-learn-more-${product.id}`}
-          >
-            Learn More
-          </Button>
-        </Link>
-      </CardContent>
-    </Card>
+    <div className="floating-card h-full p-8 flex flex-col group">
+      <div className={`w-20 h-20 ${product.gradient} rounded-3xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300`}>
+        <i className={`${product.icon} text-3xl text-white drop-shadow-lg`}></i>
+      </div>
+      <h3 className="text-3xl font-bold mb-6">{product.name}</h3>
+      <p className="text-muted-foreground mb-8 leading-relaxed flex-grow text-lg">
+        {product.description}
+      </p>
+      <ul className="space-y-3 mb-10">
+        {product.features.map((feature, index) => (
+          <li key={index} className="flex items-start text-sm">
+            <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mr-3 mt-0.5">
+              <Check className="text-green-600 h-3 w-3" />
+            </div>
+            <span className="text-muted-foreground">{feature}</span>
+          </li>
+        ))}
+      </ul>
+      <Link href={`/products/${product.id}`}>
+        <Button 
+          className="w-full premium-button py-4 text-base font-semibold"
+          data-testid={`button-learn-more-${product.id}`}
+        >
+          Learn More
+        </Button>
+      </Link>
+    </div>
   );
 }

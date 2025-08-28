@@ -154,6 +154,7 @@ export class MemStorage implements IStorage {
       id,
       createdAt: now,
       updatedAt: now,
+      featured: insertPost.featured ?? false,
     };
     this.blogPosts.set(id, post);
     return post;
@@ -183,6 +184,7 @@ export class MemStorage implements IStorage {
       ...insertSubmission,
       id,
       submittedAt: new Date(),
+      phone: insertSubmission.phone ?? null,
     };
     this.contactSubmissions.set(id, submission);
     return submission;
@@ -215,7 +217,12 @@ export class MemStorage implements IStorage {
 
   async createPartner(insertPartner: InsertPartner): Promise<Partner> {
     const id = randomUUID();
-    const partner: Partner = { ...insertPartner, id };
+    const partner: Partner = { 
+      ...insertPartner, 
+      id,
+      county: insertPartner.county ?? null,
+      active: insertPartner.active ?? true,
+    };
     this.partners.set(id, partner);
     return partner;
   }

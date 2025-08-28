@@ -19,14 +19,14 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-border">
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center space-x-4">
-            <Link href="/" className="text-2xl font-bold text-gradient">
+    <header className="fixed top-4 left-4 right-4 z-50 glass-card-strong rounded-[24px] border border-white/20">
+      <nav className="container mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="flex justify-between items-center h-20">
+          <div className="flex items-center space-x-6">
+            <Link href="/" className="text-3xl font-bold text-gradient hover:scale-105 transition-transform duration-300">
               Safience
             </Link>
-            <span className="hidden sm:block text-sm text-muted-foreground">The Trust Layer</span>
+            <span className="hidden sm:block text-sm text-muted-foreground font-medium px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm">The Trust Layer</span>
           </div>
           
           <div className="hidden md:flex items-center space-x-8">
@@ -34,8 +34,8 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location === item.href ? 'text-primary' : 'text-foreground'
+                className={`text-sm font-semibold transition-all duration-300 hover:text-primary px-4 py-2 rounded-2xl hover:bg-white/20 ${
+                  location === item.href ? 'text-primary bg-white/30' : 'text-foreground'
                 }`}
                 data-testid={`nav-link-${item.label.toLowerCase()}`}
               >
@@ -48,12 +48,14 @@ export default function Navbar() {
             <Button 
               variant="outline" 
               size="sm"
+              className="morphism-hover border-white/30 text-foreground hover:text-primary bg-white/20 backdrop-blur-sm rounded-2xl font-semibold"
               data-testid="button-request-demo"
             >
               Request Demo
             </Button>
             <Button 
               size="sm"
+              className="premium-button shadow-lg"
               data-testid="button-get-started"
             >
               Get Started
@@ -73,29 +75,29 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Menu */}
-      <div className={`mobile-menu fixed top-16 left-0 w-full h-screen bg-white z-40 md:hidden ${isMobileMenuOpen ? 'open' : ''}`}>
-        <div className="p-6 space-y-6">
+      <div className={`mobile-menu fixed top-24 left-4 right-4 rounded-[24px] border border-white/20 z-40 md:hidden ${isMobileMenuOpen ? 'open' : ''}`}>
+        <div className="p-8 space-y-8">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="block text-lg font-medium text-foreground hover:text-primary"
+              className="block text-xl font-semibold text-foreground hover:text-primary transition-colors duration-300 py-2"
               onClick={() => setIsMobileMenuOpen(false)}
               data-testid={`mobile-nav-link-${item.label.toLowerCase()}`}
             >
               {item.label}
             </Link>
           ))}
-          <div className="pt-6 space-y-4">
+          <div className="pt-8 space-y-4">
             <Button 
               variant="outline" 
-              className="w-full"
+              className="w-full morphism-hover border-white/30 bg-white/20 backdrop-blur-sm rounded-2xl font-semibold py-3"
               data-testid="mobile-button-request-demo"
             >
               Request Demo
             </Button>
             <Button 
-              className="w-full"
+              className="w-full premium-button py-3"
               data-testid="mobile-button-get-started"
             >
               Get Started

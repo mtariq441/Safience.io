@@ -18,9 +18,9 @@ export default function Blog() {
     queryFn: () => api.blog.getAll(),
   });
 
-  const categories = posts ? [...new Set(posts.map(post => post.category))] : [];
+  const categories = posts ? Array.from(new Set(posts.map((post: any) => post.category))) : [];
 
-  const filteredPosts = posts?.filter(post => {
+  const filteredPosts = posts?.filter((post: any) => {
     const matchesSearch = searchTerm === "" || 
       post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
@@ -116,7 +116,7 @@ export default function Blog() {
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredPosts.map((post) => (
+              {filteredPosts.map((post: any) => (
                 <BlogCard key={post.id} post={post} />
               ))}
             </div>

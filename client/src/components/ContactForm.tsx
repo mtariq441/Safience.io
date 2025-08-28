@@ -134,6 +134,7 @@ export default function ContactForm() {
                   type="tel" 
                   placeholder="(555) 123-4567" 
                   {...field}
+                  value={field.value ?? ""}
                   data-testid="input-phone"
                 />
               </FormControl>
@@ -209,7 +210,7 @@ export default function ContactForm() {
           <Checkbox 
             id="privacy" 
             checked={privacyAgreed}
-            onCheckedChange={setPrivacyAgreed}
+            onCheckedChange={(checked) => setPrivacyAgreed(checked === true)}
             data-testid="checkbox-privacy"
           />
           <label htmlFor="privacy" className="text-sm text-muted-foreground">

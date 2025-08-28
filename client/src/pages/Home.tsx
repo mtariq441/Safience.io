@@ -72,48 +72,56 @@ export default function Home() {
       <HeroSection />
 
       {/* Real-time Stats Dashboard */}
-      <section className="py-20 bg-muted">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">Real-Time Crime Intelligence</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+      <section className="py-32 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 via-purple-50/30 to-pink-50/30"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-20 fade-in">
+            <div className="inline-flex items-center px-4 py-2 mb-6 glass-card rounded-full">
+              <span className="text-sm font-semibold text-muted-foreground">⚡ Live Data Updates</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-bold mb-8 text-gradient">Real-Time Crime Intelligence</h2>
+            <p className="text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
               Access live crime statistics, threat assessments, and victim data to make informed decisions 
               and protect your community.
             </p>
           </div>
 
-          <div className="mb-12">
+          <div className="mb-16">
             <StatsWidget />
           </div>
 
           {/* Interactive Map Placeholder */}
-          <Card className="glass-card">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-6">Geographic Threat Distribution</h3>
-              <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg h-96 flex items-center justify-center border-2 border-dashed border-border">
-                <div className="text-center">
-                  <MapPin className="h-16 w-16 text-muted-foreground mb-4 mx-auto" />
-                  <p className="text-lg font-medium text-muted-foreground">Interactive Crime Statistics Map</p>
-                  <p className="text-sm text-muted-foreground">Real-time visualization of threats by jurisdiction</p>
+          <div className="floating-card p-12">
+            <h3 className="text-3xl font-bold mb-8 text-center">Geographic Threat Distribution</h3>
+            <div className="bg-gradient-to-br from-blue-100/50 via-purple-100/50 to-pink-100/50 rounded-3xl h-[500px] flex items-center justify-center border border-white/30 backdrop-blur-sm">
+              <div className="text-center">
+                <div className="w-24 h-24 mx-auto mb-6 glass-card rounded-full flex items-center justify-center">
+                  <MapPin className="h-12 w-12 text-primary" />
                 </div>
+                <p className="text-2xl font-semibold text-muted-foreground mb-2">Interactive Crime Statistics Map</p>
+                <p className="text-lg text-muted-foreground">Real-time visualization of threats by jurisdiction</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Products Showcase */}
-      <section id="products" className="py-20 bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">Our Solutions</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+      <section id="products" className="py-32 relative">
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-50/20 via-pink-50/20 to-blue-50/20"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-20 fade-in">
+            <div className="inline-flex items-center px-4 py-2 mb-6 glass-card rounded-full">
+              <span className="text-sm font-semibold text-muted-foreground">🛡️ Enterprise Solutions</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-bold mb-8 text-gradient">Our Solutions</h2>
+            <p className="text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
               Comprehensive identity management tools designed for law enforcement professionals 
               and family safety advocates.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-12">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -229,7 +237,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts?.map((post) => (
+            {blogPosts?.map((post: any) => (
               <BlogCard key={post.id} post={post} />
             ))}
           </div>
