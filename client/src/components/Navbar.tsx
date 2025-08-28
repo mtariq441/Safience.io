@@ -22,11 +22,15 @@ export default function Navbar() {
     <header className="fixed top-4 left-4 right-4 z-50 glass-card-strong rounded-[24px] border border-white/20">
       <nav className="container mx-auto px-6 sm:px-8 lg:px-12">
         <div className="flex justify-between items-center h-20">
-          <div className="flex items-center space-x-6">
-            <Link href="/" className="text-3xl font-bold text-gradient hover:scale-105 transition-transform duration-300">
-              Safience
+          <div className="flex items-center">
+            <Link href="/" className="hover:scale-105 transition-transform duration-300">
+              <img 
+                src="/attached_assets/generated_images/Safience_logo_transparent_background_daf09f6a.png" 
+                alt="Company Logo" 
+                className="h-12 w-auto"
+                data-testid="navbar-logo"
+              />
             </Link>
-            <span className="hidden sm:block text-sm text-muted-foreground font-medium px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm">The Trust Layer</span>
           </div>
           
           <div className="hidden md:flex items-center space-x-8">

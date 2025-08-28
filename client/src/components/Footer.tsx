@@ -6,11 +6,16 @@ export default function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <div>
-            <div className="text-2xl font-bold text-gradient mb-4">
-              Safience
+            <div className="mb-4">
+              <img 
+                src="/attached_assets/generated_images/Safience_logo_transparent_background_daf09f6a.png" 
+                alt="Company Logo" 
+                className="h-16 w-auto brightness-0 invert"
+                data-testid="footer-logo"
+              />
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed">
-              The Trust Layer™ for identity management, threat detection, and victim protection. 
+              Identity management, threat detection, and victim protection. 
               Securing communities through advanced technology and intelligence.
             </p>
             <div className="flex space-x-4">
@@ -60,7 +65,7 @@ export default function Footer() {
         <div className="border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="text-gray-400 text-sm mb-4 md:mb-0">
-              © 2024 Safience. All rights reserved.
+              © 2024 Company. All rights reserved.
             </div>
             <div className="flex space-x-6 text-sm">
               <a href="#" className="text-gray-400 hover:text-white transition-colors" data-testid="footer-link-privacy">Privacy Policy</a>

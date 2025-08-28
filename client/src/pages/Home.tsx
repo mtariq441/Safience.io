@@ -259,7 +259,7 @@ export default function Home() {
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-6">Ready to Secure Your Community?</h2>
               <p className="text-xl text-muted-foreground">
-                Connect with our security experts to learn how Safience can enhance your 
+                Connect with our security experts to learn how we can enhance your 
                 identity management and threat detection capabilities.
               </p>
             </div>
@@ -276,7 +276,7 @@ export default function Home() {
                       </div>
                       <div>
                         <div className="font-medium">Phone</div>
-                        <div className="text-muted-foreground">1-800-SAFIENCE</div>
+                        <div className="text-muted-foreground">1-800-SECURITY</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-4">
@@ -285,7 +285,7 @@ export default function Home() {
                       </div>
                       <div>
                         <div className="font-medium">Email</div>
-                        <div className="text-muted-foreground">contact@safience.com</div>
+                        <div className="text-muted-foreground">contact@company.com</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-4">

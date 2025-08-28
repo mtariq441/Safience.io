@@ -28,7 +28,7 @@ export default function HeroSection() {
             </span>
           </h1>
           <p className="text-2xl sm:text-3xl mb-12 text-white/90 leading-relaxed max-w-4xl mx-auto font-light">
-            The Trust Layer™ - Empowering law enforcement and families with real-time identity verification, 
+            Empowering law enforcement and families with real-time identity verification, 
             threat detection, and victim protection services.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
